@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>壓力狀態 × 需要類型互動測驗</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 導入頁（Landing） -->
+        <div id="landing-page" class="page active">
+            <div class="landing-content">
+                <h1 class="landing-title" id="quiz-title">壓力爆表時，你的潛意識需要哪種照顧型靈魂？</h1>
+                <p class="landing-subtitle" id="quiz-subtitle">透過8道題目，快速自我覺察面對壓力時的狀態與需求</p>
+                <div class="input-section">
+                    <input type="email" id="user-email" class="form-input" placeholder="請輸入你的Email（必填）" required>
+                    <input type="text" id="user-name" class="form-input" placeholder="請輸入你的稱呼（選填）" maxlength="20">
+                </div>
+                <button id="start-btn" class="btn-primary">開始</button>
+            </div>
+        </div>
+
+        <!-- 作答流程（Q1～Q8） -->
+        <div id="quiz-page" class="page">
+            <div class="quiz-container">
+                <!-- 進度條 -->
+                <div class="progress-section">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <div class="progress-text" id="progress-text">Q1 / 8</div>
+                </div>
+
+                <!-- 題目 -->
+                <div class="question-section">
+                    <div class="question-number" id="question-number">Q1</div>
+                    <h2 class="question-text" id="question-text"></h2>
+                </div>
+
+                <!-- 選項 -->
+                <div class="options-container" id="options-container"></div>
+
+                <!-- 下一題按鈕（可選） -->
+                <button id="next-btn" class="btn-next" style="display: none;">下一題</button>
+            </div>
+        </div>
+
+        <!-- 結果頁（Result） -->
+        <div id="result-page" class="page">
+            <div class="result-container">
+                <div class="result-header">
+                    <h1 class="result-title" id="result-title"></h1>
+                    <div class="result-illustration" id="result-illustration"></div>
+                </div>
+
+                <div class="result-description" id="result-description"></div>
+
+                <!-- 推薦服務 -->
+                <div class="services-section">
+                    <h3 class="services-title">推薦給你的服務</h3>
+                    <div class="services-list" id="services-list"></div>
+                </div>
+
+                <!-- 操作按鈕 -->
+                <div class="result-actions">
+                    <button id="restart-btn" class="btn-secondary">重新測驗</button>
+                    <button id="share-btn" class="btn-secondary">分享結果</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

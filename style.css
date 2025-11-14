@@ -1,0 +1,502 @@
+/* 基礎樣式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif;
+    background: linear-gradient(135deg, #f5f1e8 0%, #e8e0d3 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    background: #faf8f3;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    position: relative;
+    min-height: 500px;
+}
+
+/* 頁面切換 */
+.page {
+    display: none;
+    padding: 40px 30px;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 導入頁（Landing） */
+.landing-content {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.landing-title {
+    font-size: 32px;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.landing-subtitle {
+    font-size: 16px;
+    color: #7f8c8d;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.input-section {
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.form-input {
+    width: 100%;
+    max-width: 300px;
+    padding: 12px 20px;
+    font-size: 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    background: white;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.form-input:invalid:not(:placeholder-shown) {
+    border-color: #e74c3c;
+}
+
+.form-input:valid:not(:placeholder-shown) {
+    border-color: #2ecc71;
+}
+
+/* 按鈕樣式 */
+.btn-primary {
+    background: #2c3e50;
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    font-size: 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(44, 62, 80, 0.3);
+    min-width: 120px;
+}
+
+.btn-primary:hover {
+    background: #34495e;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(44, 62, 80, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background: white;
+    color: #2c3e50;
+    border: 2px solid #2c3e50;
+    padding: 12px 30px;
+    font-size: 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    margin: 0 10px;
+}
+
+.btn-secondary:hover {
+    background: #2c3e50;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-next {
+    margin-top: 20px;
+    width: 100%;
+}
+
+/* 測驗頁面 */
+.quiz-container {
+    width: 100%;
+}
+
+.progress-section {
+    margin-bottom: 30px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+.progress-text {
+    text-align: center;
+    font-size: 14px;
+    color: #7f8c8d;
+    font-weight: 500;
+}
+
+.question-section {
+    margin-bottom: 30px;
+}
+
+.question-number {
+    font-size: 20px;
+    font-weight: 700;
+    color: #3498db;
+    margin-bottom: 15px;
+}
+
+.question-text {
+    font-size: 22px;
+    font-weight: 600;
+    color: #2c3e50;
+    line-height: 1.6;
+}
+
+/* 選項按鈕 */
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.option-btn {
+    background: white;
+    border: 2px solid #e0e0e0;
+    padding: 18px 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+    font-size: 16px;
+    color: #333;
+    position: relative;
+    width: 100%;
+}
+
+.option-btn:hover {
+    border-color: #3498db;
+    background: #f0f8ff;
+    transform: translateX(5px);
+}
+
+.option-btn.selected {
+    border-color: #3498db;
+    background: #e3f2fd;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+    font-weight: 600;
+}
+
+.option-btn.selected::after {
+    content: '✓';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #3498db;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.option-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.option-key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: #f0f0f0;
+    border-radius: 50%;
+    font-weight: 700;
+    color: #666;
+    flex-shrink: 0;
+}
+
+.option-btn.selected .option-key {
+    background: #3498db;
+    color: white;
+}
+
+.option-text {
+    flex: 1;
+    line-height: 1.5;
+}
+
+/* 結果頁面 */
+.result-container {
+    width: 100%;
+}
+
+.result-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.result-title {
+    font-size: 36px;
+    color: #2c5530;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.result-illustration {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.result-illustration::before {
+    content: '🌳';
+    font-size: 100px;
+    opacity: 0.3;
+}
+
+.result-description {
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 15px;
+    border-left: 4px solid #2c5530;
+}
+
+.result-description p {
+    margin-bottom: 15px;
+}
+
+.result-description p:last-child {
+    margin-bottom: 0;
+}
+
+.result-intro {
+    font-weight: 600;
+    color: #2c5530;
+    font-size: 18px;
+}
+
+/* 推薦服務 */
+.services-section {
+    margin-bottom: 30px;
+}
+
+.services-title {
+    font-size: 24px;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.service-card {
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.service-card:hover {
+    border-color: #3498db;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.1);
+    transform: translateY(-2px);
+}
+
+.service-title {
+    font-size: 20px;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.service-desc {
+    font-size: 14px;
+    color: #7f8c8d;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.service-link {
+    display: inline-block;
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.service-link:hover {
+    color: #2980b9;
+    text-decoration: underline;
+}
+
+/* 結果頁操作按鈕 */
+.result-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+/* 響應式設計 */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        border-radius: 15px;
+        min-height: auto;
+    }
+
+    .page {
+        padding: 30px 20px;
+    }
+
+    .landing-title {
+        font-size: 24px;
+    }
+
+    .landing-subtitle {
+        font-size: 14px;
+    }
+
+    .question-text {
+        font-size: 20px;
+    }
+
+    .result-title {
+        font-size: 28px;
+    }
+
+    .result-description {
+        font-size: 15px;
+        padding: 15px;
+    }
+
+    .result-illustration {
+        height: 150px;
+    }
+
+    .result-illustration::before {
+        font-size: 80px;
+    }
+
+    .option-btn {
+        padding: 15px 18px;
+        font-size: 15px;
+    }
+
+    .option-key {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+    }
+
+    .btn-primary {
+        padding: 14px 30px;
+        font-size: 16px;
+    }
+
+    .btn-secondary {
+        padding: 10px 20px;
+        font-size: 14px;
+        margin: 5px;
+    }
+
+    .result-actions {
+        flex-direction: column;
+    }
+
+    .result-actions .btn-secondary {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .landing-title {
+        font-size: 20px;
+    }
+
+    .question-text {
+        font-size: 18px;
+    }
+
+    .result-title {
+        font-size: 24px;
+    }
+}
